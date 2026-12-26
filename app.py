@@ -196,7 +196,7 @@ with st.expander("Tabelle: eingefrorene Messung für Haufen ≤ n"):
          "Zellen mit G = a XOR b": ev.zahl(s["xor_cells"]), "Anteil G = a XOR b (%)": ev.de(s["share"], 2)}
         for s in series
     ])
-    st.caption("„G > a + b: 0 Zellen“ ist eine Messung in diesen Bereichen, kein Satz.")
+    st.caption("Zellen mit G > a + b kann es nicht geben: G(a, b) ≤ a + b ist ein Satz (Landman 2002, Lemma 1).")
 
 st.markdown("---")
 
@@ -286,9 +286,9 @@ st.markdown(
 |---|---|---|
 | **Klassische Zugregel** (Diagonalzug beliebig lang) | Experiment 5 (a): schon mit c = 10 sind die P-Stellungen nicht mehr die Beatty-Paare, bei c = 0 (reines Nim mit zwei Haufen) ist P die Diagonale. Die Fraenkel-Familie hat eine eigene Struktur, gemessen nur für α = 1 bis 5 und Haufen ≤ 100. | Die Nim-Demo der Reihe (`nim-summe-demo`) für den Fall ohne Diagonalzug |
 | **Normalspiel** (wer nicht ziehen kann, verliert) | Misère-Wythoff ist nicht gemessen und nicht Teil dieser Demo. | Die Misère-Demo der Reihe (`misere-demo`) für Misère-Spiele im Allgemeinen |
-| **Satz von Wythoff** | Gemessen für alle Zellen mit Haufen ≤ 600; ein Beweis steht in der Literatur (Lesestufe G, aus dem Gedächtnis), nicht hier. Darüber hinaus ist nichts nachgerechnet. | – |
-| **Zeilen sind additiv periodisch** | Beobachtet in den Zeilen 0 bis 28 im Fenster von 300 000 Spalten. Zeilen über 28 und die Diagonale sind nicht untersucht; „nicht entschieden im Fenster“ heißt nie „aperiodisch“. Ein Gesetz für Vorperiode und Periode ist nicht gemessen. | – |
-| **Grundy-Wert wächst mit n** | Gemessen bis Haufen ≤ 600; „G ≤ a + b“ ist dort eine Messung ohne Verletzung, kein Satz. | – |
+| **Satz von Wythoff** | Gemessen für alle Zellen mit Haufen ≤ 600; der Beweis steht in der Literatur (Wythoff 1907), nicht hier. Darüber hinaus ist nichts nachgerechnet. | – |
+| **Zeilen sind additiv periodisch** | Bewiesen für jede Zeile (Dress, Flammenkamp, Pink 1999; Landman 2002); beobachtet sind hier die Paare der Zeilen 0 bis 28 im Fenster von 300 000 Spalten. Die Diagonale ist nicht untersucht; „nicht entschieden im Fenster“ heißt nie „aperiodisch“. Ein Gesetz für Vorperiode und Periode ist nicht gemessen. | – |
+| **Grundy-Wert wächst mit n** | Bewiesen ist G(a, b) ≤ a + b (Landman 2002, Lemma 1); wie der größte Wert mit n wächst, ist hier nur bis Haufen ≤ 600 gemessen. | – |
 | **Suche mit Abbruch und Zwischenspeicher** | Die Kosten hängen an der Zugreihenfolge; beide gezeigten Reihenfolgen sind eine Wahl, keine Fairness. Alpha-Beta und Suche über mehrere Anfragen sind nicht gemessen. | Die Grundy-Demo der Reihe (`grundy-wert-demo`) zur fairen Suche gegen Zerlegung |
 | **Daten** | Nichts ist erfunden oder zufällig: jede Zahl kommt aus einer vollständigen Aufzählung im angegebenen Bereich (Stellungen, Spalten des Fensters oder k bis 3 000 000). | – |
 """
@@ -315,7 +315,7 @@ $$\{(a - k, b) : 1 \le k \le a\} \cup \{(a, b - k) : 1 \le k \le b\} \cup \{(a -
 
 **Ausgang.** Rückwärtsinduktion: $(a, b) \in \mathcal{P}$ genau dann, wenn keine Option in $\mathcal{P}$ liegt; die Stellung $(0, 0)$ gehört dazu.
 
-**Satz von Wythoff** (Literatur, Lesestufe G, hier nur gemessen): Mit $a_k = \lfloor k\varphi \rfloor$ und $b_k = \lfloor k\varphi^2 \rfloor = a_k + k$ gilt
+**Satz von Wythoff** (1907, hier nach Nivasch 2009, Satz 1.1; in der App nur gemessen): Mit $a_k = \lfloor k\varphi \rfloor$ und $b_k = \lfloor k\varphi^2 \rfloor = a_k + k$ gilt
 $$\mathcal{P} = \{(0, 0)\} \cup \{(a_k, b_k), (b_k, a_k) : k \ge 1\}.$$
 Exakt in ganzen Zahlen: $\lfloor k\varphi \rfloor = \left\lfloor \dfrac{k + \sqrt{5k^2}}{2} \right\rfloor$ mit ganzzahliger Wurzel.
 
@@ -327,10 +327,10 @@ Das Produktspiel aus Wythoff und einem Nim-Haufen $h$ liefert die Wahrheit ohne 
 $$G(x, y + p) = G(x, y) + p \quad \text{für alle } y \ge y_0.$$
 Im Fenster beobachtet wird: Die zweite Fensterhälfte von $D(y) = G(x, y) - y$ hat eine kleinste Periode $p$ mit $3p \le$ halbe Fensterlänge; $y_0$ ist der Anfang des längsten $p$-periodischen Rests im ganzen Fenster.
 
-**Fraenkel-Variante** (Literatur, Lesestufe G, hier nur gemessen): Aus beiden Haufen darf man $k$ bzw. $l$ Steine nehmen, wenn $|k - l| < \alpha$. Gemessen wurde für $\alpha = 1, \dots, 5$ und Haufen $\le 100$
+**Fraenkel-Variante** (Fraenkel 1982, hier nach Duchêne u. a. 2017; in der App nur gemessen): Aus beiden Haufen darf man $k$ bzw. $l$ Steine nehmen, wenn $|k - l| < \alpha$. Gemessen wurde für $\alpha = 1, \dots, 5$ und Haufen $\le 100$
 $$\mathcal{P} = \{(0, 0)\} \cup \{(A_m, A_m + \alpha m), (A_m + \alpha m, A_m) : m \ge 1\}, \quad A_m = \operatorname{mex}\{A_i, A_i + \alpha i : i < m\}.$$
 
-**Literatur (vor Veröffentlichung am Original prüfen; kein Volltext gelesen).** Satz von Wythoff: aus dem Gedächtnis (Stufe G). Dress, Flammenkamp, Pink, *Advances in Applied Mathematics* 22 (1999) 249–270, additive Periodizität der Zeilen nim-artiger Spiele einschließlich Wythoff (Stufe S, Suchtreffer). Landman zur Periodizität (Stufe S); Nowakowski und Nivasch (eine Schranke $2^{O(x^2)}$) sind aus dem Gedächtnis genannt und nicht belegt (Stufe G). Fraenkels Verallgemeinerung (Stufe G).
+**Literatur.** Gelesen: Nivasch, *More on the Sprague–Grundy function for Wythoff's game*, Games of No Chance 3 (MSRI Publications 56, 2009; [PDF](https://library.slmath.org/books/Book56/files/43nivasch.pdf)), Einleitung; Landman, *A simple FSM-based proof of the additive periodicity of the Sprague–Grundy function of Wythoff's game*, More Games of No Chance (MSRI Publications 42, 2002; [PDF](https://library.slmath.org/books/Book42/files/landman.pdf)), ganz; Duchêne, Fraenkel u. a., *Wythoff visions*, Games of No Chance 5 (MSRI Publications 70, 2017; [PDF](https://library.slmath.org/books/Book70/files/1002.pdf)), Abschnitte 4 und 6. Nur zitiert nach diesen Arbeiten: Wythoff, *A modification of the game of Nim* (1907); Fraenkel, *How to beat your Wythoff games' opponent on three fronts*, American Mathematical Monthly 89 (1982) 353–361; Dress, Flammenkamp, Pink, *Advances in Applied Mathematics* 22 (1999) 249–270.
         """
     )
 

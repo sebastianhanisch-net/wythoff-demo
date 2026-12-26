@@ -160,7 +160,7 @@ def verdict_rows(row: int, window: int, period: tuple[int, int] | None, frozen: 
     if period == (y0f, pf):
         return "success", (
             f"Zeile {row}, Fenster {zahl(window)}: (Vorperiode {zahl(y0)}, Periode {p}), beobachtet im Fenster: G({row}, y + {p}) = G({row}, y) + {p} für alle y von {zahl(y0)} bis "
-            f"{zahl(window - p - 1)}. Im Fenster {fenster} dasselbe Paar. Bewiesen ist die Periodizität nur in der Literatur (Dress, Flammenkamp, Pink 1999; Lesestufe S), hier nur beobachtet."
+            f"{zahl(window - p - 1)}. Im Fenster {fenster} dasselbe Paar. Dass jede Zeile schließlich periodisch wird, ist bewiesen (Dress, Flammenkamp, Pink 1999; Landman 2002); dieses Paar ist hier beobachtet."
         )
     return "error", f"Zeile {row}, Fenster {zahl(window)}: ({zahl(y0)}, {p}) weicht vom Paar ({zahl(y0f)}, {pf}) im Fenster {fenster} ab."
 
@@ -257,5 +257,5 @@ def verdict_variant_alpha(res: dict):
         return "info", f"Fraenkel-Variante mit α = {a} (Haufen ≤ {n}): {res['n_p']} P-Stellungen (a ≤ b), dieselben wie im klassischen Spiel; {pred}. Bei α = 1 ist es die klassische Regel."
     return "info", (
         f"Fraenkel-Variante mit α = {a} (Haufen ≤ {n}): {res['n_p']} P-Stellungen (a ≤ b), davon {res['both']} auch im klassischen Spiel P ((0, 0) eingeschlossen; klassisch {len(res['classic'])} Stellungen); {pred}. "
-        "Die Formel stammt aus der Literatur (Fraenkel, aus dem Gedächtnis); hier nur gemessen, und nur für α = 1 bis 5."
+        "Die Formel ist von Fraenkel (1982, hier nach Duchêne u. a. 2017); hier nur gemessen, und nur für α = 1 bis 5."
     )

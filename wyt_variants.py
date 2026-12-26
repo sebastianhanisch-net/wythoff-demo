@@ -2,8 +2,8 @@
 
 * Variante c: der Diagonalzug (gleich viele aus beiden Haufen) ist nur für k <= c erlaubt. c = 0 ist reines Nim mit zwei Haufen (P = Diagonale).
 * Variante alpha (Fraenkel): aus beiden Haufen darf man k bzw. l >= 1 nehmen, wenn |k - l| < alpha. alpha = 1 ist das klassische Spiel.
-  Die Vorhersage (A_m, A_m + alpha m) mit A_m = kleinste noch nicht benutzte Zahl stammt aus der Literatur (Fraenkel; aus dem Gedächtnis,
-  vor Veröffentlichung am Original prüfen); hier wird sie nur gemessen.
+  Die Vorhersage (A_m, A_m + alpha m) mit A_m = kleinste noch nicht benutzte Zahl ist von Fraenkel (1982, hier nach Duchêne, Fraenkel u. a.,
+  "Wythoff visions", 2017, Abschnitt 4); hier wird sie nur gemessen.
 
 Jede Variante hat zwei Fassungen: `*_slow` rechnet streng nach der Definition (Orakel, nur kleine n), die schnelle Fassung nutzt Marken."""
 

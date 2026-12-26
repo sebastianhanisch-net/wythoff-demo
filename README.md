@@ -4,11 +4,11 @@
 
 Stück der Reihe **Kombinatorische Spiele** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Kante zur Nim-Demo der Reihe (`nim-summe-demo`): *Kontrast*, das Spiel ist Nim mit zwei Haufen plus ein Diagonalzug, und der Ausgang folgt nicht mehr der Nim-Summe. Die Spiele selbst sind das Vehikel (keine Logistikkulisse); es gibt keine Zufallsdaten und keinen Zufalls-Seed, weil alle Stellungen aufgezählt werden. Keine Beratung.
 
-Repo: `github.com/sebastianhanisch-net/wythoff-demo`. App-Adresse: `sebastianhanisch-wythoff-demo` (noch nicht deployt).
+Repo: `github.com/sebastianhanisch-net/wythoff-demo`. App-Adresse: `sebastianhanisch-wythoff-demo`.
 
 ## Kernfrage
 
-Beim **Wythoff-Spiel** (Normalspiel, zwei Haufen, Zug aus einem Haufen oder gleich viele Steine aus beiden) sind die Stellungen, in denen der Ziehende verliert (P), die Paare (⌊kφ⌋, ⌊kφ⌋ + k) des Goldenen Schnitts und ihre Spiegelungen, so besagt es der Satz von Wythoff (Literatur, aus dem Gedächtnis, Lesestufe G, vor Veröffentlichung am Original prüfen). Die Demo **misst**, wie weit das reicht und was daneben schiefgeht: Die Stellung zerfällt nicht in zwei Nim-Haufen (die Nim-Summe versagt), die Grundy-Werte wachsen mit der Haufengröße, und die Zeilen der Grundy-Tabelle sind im Fenster additiv periodisch.
+Beim **Wythoff-Spiel** (Normalspiel, zwei Haufen, Zug aus einem Haufen oder gleich viele Steine aus beiden) sind die Stellungen, in denen der Ziehende verliert (P), die Paare (⌊kφ⌋, ⌊kφ⌋ + k) des Goldenen Schnitts und ihre Spiegelungen, so besagt es der Satz von Wythoff (1907, hier nach Nivasch 2009, Satz 1.1). Die Demo **misst**, wie weit das reicht und was daneben schiefgeht: Die Stellung zerfällt nicht in zwei Nim-Haufen (die Nim-Summe versagt), die Grundy-Werte wachsen mit der Haufengröße, und die Zeilen der Grundy-Tabelle sind im Fenster additiv periodisch.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -44,16 +44,16 @@ Alle Zahlen der Tabelle wurden in diesem Stand neu gemessen und stehen in `tests
 | P-Stellungen gleich Beatty-Paaren? | Haufen ≤ 600: 361 201 Zellen, 459 P-Stellungen = 1 + 2·229 Beatty-Paare mit Spiegelungen, Vorhersage gleich Wahrheit (Marken-Fassung); Haufen ≤ 60: 47 P-Stellungen, Optionenliste und Marken gleich; Haufen ≤ 120: 46 Paare. |
 | Wo kippt kurz gerundetes φ? | Auf d Stellen abgeschnitten weicht φ erstmals bei k = 13 (d = 1, 2), 233 (3, 4), 610 (5), 1 597 (6), 4 181 (7), 10 946 (8), 28 657 (9), 196 418 (10), 514 229 (11), 1 346 269 (12) ab; alle Fibonacci-Zahlen (Beobachtung, die Deutung ist nicht geprüft). Ein double-φ weicht bis k = 3 000 000 bei ⌊kφ⌋ nie ab. |
 | Folgt G der Nim-Summe? | Anteil der Zellen mit G = a XOR b (Haufen ≤ n): n = 20: 65 von 441 (14,74 %); 40: 153 von 1 681 (9,10 %); 80: 347 von 6 561 (5,29 %); 160: 717 von 25 921 (2,77 %); 260: 1 259 von 68 121 (1,85 %); 400: 2 037 von 160 801 (1,27 %); 600: 3 131 von 361 201 (0,87 %). In diesen n sinkt der Anteil. Ohne Diagonalzug sind es 100 % (Haufen ≤ 60). |
-| Wie wächst G? | Größter Grundy-Wert bei Haufen ≤ n: 31 (n = 20), 62 (40), 123 (80), 240 (160), 401 (260), 609 (400), 910 (600), also 1,500 bis 1,550 mal n (kein fester Wert); G > a + b in 0 Zellen (Messung, kein Satz); G = 0 genau auf den P-Stellungen in 361 201 von 361 201 Zellen. |
-| Zeilen additiv periodisch? | Fenster 300 000 Spalten, Zeilen 0 bis 28: (Vorperiode, Periode) = (0, 1), (0, 3), (0, 3), (8, 6), (9, 12), (27, 24), (37, 12), (92, 24), (102, 24), (127, 24), (224, 24), (277, 48), (347, 48), (382, 96), (613, 96), (693, 96), (771, 192), (865, 192), (919, 384), (1 032, 384), (1 165, 384), (1 252, 768), (1 293, 768), (1 373, 768), (1 732, 768), (2 208, 768), (2 314, 768), (2 608, 768), (2 889, 768). Beobachtet im Fenster, nicht bewiesen (Literatur: Stufe S). Die Perioden der Zeilen 1 bis 28 haben die Form 3·2^j; größtes G − y ist die Zeilennummer. Zeile 12 im Fenster 260: nicht entschieden. |
+| Wie wächst G? | Größter Grundy-Wert bei Haufen ≤ n: 31 (n = 20), 62 (40), 123 (80), 240 (160), 401 (260), 609 (400), 910 (600), also 1,500 bis 1,550 mal n (kein fester Wert); G > a + b in 0 Zellen (so muss es sein: G ≤ a + b ist ein Satz, Landman 2002, Lemma 1); G = 0 genau auf den P-Stellungen in 361 201 von 361 201 Zellen. |
+| Zeilen additiv periodisch? | Fenster 300 000 Spalten, Zeilen 0 bis 28: (Vorperiode, Periode) = (0, 1), (0, 3), (0, 3), (8, 6), (9, 12), (27, 24), (37, 12), (92, 24), (102, 24), (127, 24), (224, 24), (277, 48), (347, 48), (382, 96), (613, 96), (693, 96), (771, 192), (865, 192), (919, 384), (1 032, 384), (1 165, 384), (1 252, 768), (1 293, 768), (1 373, 768), (1 732, 768), (2 208, 768), (2 314, 768), (2 608, 768), (2 889, 768). Diese Paare sind im Fenster beobachtet; dass jede Zeile schließlich additiv periodisch wird, haben Dress, Flammenkamp und Pink (1999) und Landman (2002) bewiesen. Die Perioden der Zeilen 1 bis 28 haben die Form 3·2^j; größtes G − y ist die Zeilennummer. Zeile 12 im Fenster 260: nicht entschieden. |
 | Was kostet die Suche? | Mittel besuchter Stellungen (a ≤ b), alle Starts mit Haufen ≤ n; n = 20: N-Starts 28,6 (große Züge zuerst) gegen 84,6 (kleine Züge zuerst), alle erreichbaren 84,7; P-Starts 69,2 gegen 74,7 (alle erreichbaren 74,7). n = 40: N 100,3 gegen 302,0 (302,1), P 226,6 gegen 244,1 (244,1). n = 60: N 215,7 gegen 652,1 (652,3), P 514,5 gegen 552,0 (552,0). Bei P-Starts spart der Abbruch kaum etwas (alle erreichbaren ÷ große Züge zuerst: 1,07 bis 1,08 bei n = 20 bis 60); bei N-Starts hängt es an der Reihenfolge (rund 3,0 gegen 1,00). Einzelstart (20, 20): 2 gegen 231 besuchte Stellungen, ein Einzelfall. |
 | Regel verändern: Diagonalzug nur bis c | Haufen ≤ 300, P-Stellungen (a ≤ b) / davon in der Beatty-Vorhersage: c = 0: 301 / 1 (P = Diagonale); c = 1: 201 / 2; c = 2: 201 / 2 (dieselbe Menge wie c = 1); c = 3: 188 / 3; c = 4: 180 / 4; c = 5: 172 / 4; c = 10: 163 / 7; c = 20: 156 / 13; klassisch: 115 / 115. |
-| Regel verändern: Fraenkel-α | Haufen ≤ 100, P-Stellungen (a ≤ b): α = 1: 39 (klassisch); α = 2: 30; α = 3: 24; α = 4: 20; α = 5: 17; jeweils gleich (A_m, A_m + α·m), A_m = kleinste noch nicht benutzte Zahl. Formel aus der Literatur (Fraenkel, Stufe G), hier nur gemessen. |
+| Regel verändern: Fraenkel-α | Haufen ≤ 100, P-Stellungen (a ≤ b): α = 1: 39 (klassisch); α = 2: 30; α = 3: 24; α = 4: 20; α = 5: 17; jeweils gleich (A_m, A_m + α·m), A_m = kleinste noch nicht benutzte Zahl. Die Formel ist von Fraenkel (1982, hier nach Duchêne u. a. 2017, Abschnitt 4), hier nur gemessen. |
 
 ## Ehrliche Grenzen
 
-* Der **Satz von Wythoff** ist ein Satz der Literatur (Lesestufe G, aus dem Gedächtnis); hier ist er nur für alle Zellen mit Haufen ≤ 600 gemessen.
-* Die **Zeilenperioden** sind beobachtet (Zeilen 0 bis 28, Fenster 300 000), der Beweis steht in der Literatur (Dress, Flammenkamp, Pink, 1999; Stufe S, Suchtreffer, nicht gelesen). Zeilen über 28, die Diagonale G(n, n) und ein Gesetz für Vorperiode und Periode sind **nicht untersucht**; „nicht entschieden im Fenster“ heißt nie „aperiodisch“.
+* Der **Satz von Wythoff** ist ein Satz der Literatur; hier ist er nur für alle Zellen mit Haufen ≤ 600 gemessen.
+* Die **Zeilenperioden** sind beobachtet (Zeilen 0 bis 28, Fenster 300 000). Dass jede Zeile schließlich additiv periodisch wird, ist bewiesen (Dress, Flammenkamp, Pink 1999; einfacher Landman 2002), mit der oberen Schranke 2^O(x²) für Vorperiode und Periode der Zeile x (nach Nivasch 2009). Die Paare selbst für Zeilen über 28, die Diagonale G(n, n) und ein genaues Gesetz für Vorperiode und Periode sind hier **nicht untersucht**; „nicht entschieden im Fenster“ heißt nie „aperiodisch“.
 * **Misère-Wythoff** ist nicht gemessen. Die Fraenkel-Familie ist nur für α = 1 bis 5 und Haufen ≤ 100 gemessen.
 * Die **Suche** zeigt zwei Zugreihenfolgen als Wahl, keine Fairness; Alpha-Beta und Zwischenspeicher über mehrere Anfragen sind nicht gemessen. Zeiten der Cloud sind nicht gemessen. Lokal gemessen (ein Lauf je Einstellung, Windows, Python 3.14, Messung dieser README, nicht im Test): die Suche bei n = 40 braucht 2,8 s, jede andere Einstellung am Reglerrand unter 0,5 s; die Suche ist nur bis n = 40 live, n = 60 steht eingefroren.
 * Der Befund „kurz abgeschnittenes φ weicht bei Fibonacci-Zahlen ab“ ist eine Beobachtung für d = 1 bis 12; warum, ist nicht untersucht.
@@ -100,9 +100,9 @@ Alle Zahlen der Tabelle wurden in diesem Stand neu gemessen und stehen in `tests
 * Eine eigene Alpha-Beta-Suche als Gegner (auf Zweiwertspielen kein eigener Gegner) und Zwischenspeicher über mehrere Anfragen.
 * Ein PDF-Export (die Demo hat kein Ergebnis zum Mitnehmen).
 
-## Literatur (vor Veröffentlichung am Original prüfen; kein Volltext gelesen)
+## Literatur
 
-Satz von Wythoff: aus dem Gedächtnis (Lesestufe G). Dress, Flammenkamp, Pink, *Advances in Applied Mathematics* 22 (1999) 249–270, additive Periodizität der Zeilen nim-artiger Spiele einschließlich Wythoff (Stufe S, Suchtreffer). Landman zur Periodizität (Stufe S); Nowakowski und Nivasch (eine Schranke 2^O(x²)) sind aus dem Gedächtnis genannt und nicht belegt (Stufe G): vor Veröffentlichung am Original prüfen oder streichen. Fraenkels Verallgemeinerung (Stufe G).
+Gelesen: Nivasch, *More on the Sprague–Grundy function for Wythoff's game*, Games of No Chance 3 (MSRI Publications 56, 2009; [PDF](https://library.slmath.org/books/Book56/files/43nivasch.pdf)), Einleitung; Landman, *A simple FSM-based proof of the additive periodicity of the Sprague–Grundy function of Wythoff's game*, More Games of No Chance (MSRI Publications 42, 2002; [PDF](https://library.slmath.org/books/Book42/files/landman.pdf)), ganz; Duchêne, Fraenkel u. a., *Wythoff visions*, Games of No Chance 5 (MSRI Publications 70, 2017; [PDF](https://library.slmath.org/books/Book70/files/1002.pdf)), Abschnitte 4 und 6. Nur zitiert nach diesen Arbeiten: Wythoff, *A modification of the game of Nim* (1907); Fraenkel, *How to beat your Wythoff games' opponent on three fronts*, American Mathematical Monthly 89 (1982) 353–361; Dress, Flammenkamp, Pink, *Advances in Applied Mathematics* 22 (1999) 249–270.
 
 ## Lokal ausführen
 
@@ -113,8 +113,6 @@ source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
-
-Streamlit Cloud: Python 3.14 (Konfigurationsangabe, im Repo nicht belegt; die CI läuft auf 3.12). <!-- lint-ok: dezimalpunkt -->  
 
 ## Tests ausführen
 
