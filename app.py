@@ -93,6 +93,17 @@ Die Spiele selbst sind hier das Vehikel, es gibt keine Kulisse und keine Beratun
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/nim-ohne-summe-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Zwei Haufen Steine, zwei Spieler. Wer am Zug ist, nimmt beliebig viele Steine aus einem Haufen oder gleich viele aus beiden. Wer nicht mehr ziehen kann, hat verloren. Der Zug aus beiden Haufen ist neu gegenüber Nim und macht dessen Trick wertlos: Zwei gleich große Haufen räumt man jetzt einfach ab. Die verlorenen Stellungen bilden trotzdem eine feste Folge von Paaren, die sich mit dem **Goldenen Schnitt** ausrechnen lassen. Das Programm rechnet alle Stellungen rückwärts vom leeren Tisch aus, vergleicht sie mit der Formel und zeigt, was sich bei geänderter Zugregel tut.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/nim-ohne-summe-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Wythoff", expanded=True):
     st.markdown(
         """
@@ -297,6 +308,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/nim-ohne-summe-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind zwei Haufen mit $a$ und $b$ Steinen. Gesucht sind der Ausgang jeder Stellung, ihr Grundy-Wert $G(a, b)$ und das Muster dieser Werte in der Tabelle.
+
+| Symbol | Bedeutung |
+|---|---|
+| $(a, b)$ | Stellung: Größen der beiden Haufen |
+| $\varphi$ | Goldener Schnitt $(1 + \sqrt{5})/2$ |
+| $\mathcal{P}$ | Menge der verlorenen Stellungen (P-Stellungen) |
+| $G(a, b)$ | Grundy-Wert (Nim-Wert) der Stellung |
+| $\oplus$ | bitweises XOR (Nim-Summe) |
+| $y_0$, $p$ | Vorperiode und Periode einer Zeile der Tabelle |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/nim-ohne-summe-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind zwei Haufen mit $a$ und $b$ Steinen; gesucht sind der Ausgang jeder Stellung (P oder N), der Grundy-Wert $G(a, b)$ und das Verhalten dieser Größen in der Tabelle.
